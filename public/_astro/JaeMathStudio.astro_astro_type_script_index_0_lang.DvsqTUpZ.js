@@ -1,0 +1,1 @@
+import{t as e}from"./jae-math-ui.C_Sa4c1A.js";document.querySelectorAll(`[data-jae-studio]`).forEach(e);

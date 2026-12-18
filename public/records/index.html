@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Records and backups · Joint Admission Examination</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="alternate" hreflang="zh-Hant" href="/jae-math/zh/records/">
+<style>
+*{box-sizing:border-box}html{color-scheme:light;--ink:#162e35;--accent:#7a1e3a;--rule:#cecfc9}
+body{max-width:54rem;margin:auto;padding:1.5rem clamp(1rem,5vw,3rem);background:#fcfbf7;color:var(--ink);font:1.04rem/1.7 system-ui,sans-serif;overflow-wrap:anywhere}
+nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:1rem}
+a{color:var(--accent);text-underline-offset:.23em}h1,h2,h3{font-family:Georgia,"Noto Serif TC",serif;line-height:1.25}h1{font-size:clamp(2.1rem,6vw,3.6rem);margin:2rem 0 1rem}h2{font-size:1.48rem;margin:1.25rem 0 .5rem}
+section,footer{border-top:1px solid var(--rule);padding:0 0 1.2rem;margin-top:1.2rem}
+button,input::file-selector-button{background:var(--ink);color:white;border:0;padding:.7rem 1.1rem;font:inherit;cursor:pointer;border-radius:.23rem}
+button:disabled{opacity:.55;cursor:default}input{font:inherit;max-width:100%}input[type=checkbox]{width:1.2rem;height:1.2rem}label{display:block;margin:1rem 0}summary{cursor:pointer;font-weight:600}details ul{max-height:15rem;overflow:auto}
+#apply,#clear{background:var(--accent)}#status{font-weight:600}#preview{max-width:100%}:focus-visible{outline:3px solid #bd7811;outline-offset:4px}
+</style>
+<script src="/jae-math/math-shared/storage.js" defer></script>
+<script src="/jae-math/records/catalog.js" defer></script>
+<script src="/jae-math/records/records.js" defer></script>
+<script src="/jae-math/records/scope.js" defer></script>
+</head><body><nav><a href="/jae-math/">← Joint Admission Examination</a><a href="/jae-math/zh/records/">繁體中文</a></nav>
+<main data-record-manager><h1>Records and backups</h1>
+<p>Records stay in this browser on this device. Only this site is changed. Close its other tabs before restoring or clearing. Export any unsaved work from those tabs first.</p>
+<p id="size"></p><a href="/jae-math/teaching/senior-math/my-learning/">Review my answers →</a>
+<section><h2>Save a copy</h2><p>The file includes local records and recovery copies. Keep it private. Unsaved tab drafts are excluded.</p>
+<button id="backup">Download backup</button></section>
+<section><h2>Bring earlier work across</h2>
+<p>Preview records from the earlier site once per site, or choose a JSON file. The originals are kept. Repeat separately on each site. Old workshop data, unrecognised records and unsaved variants stay in the original backup.</p>
+<button id="earlier">Preview earlier records</button>
+<p id="migrated" hidden>Earlier records have already been imported.</p>
+<label for="file">Site backup or earlier JSON file (up to 16 MiB)</label><input id="file" type="file" accept="application/json,.json"></section>
+<details><summary>Clear local data</summary><p>Earlier records and other sites are left untouched.</p><button id="clear">Preview clearing this site</button></details>
+<p id="status" role="status"></p><div id="preview"></div>
+<div id="consent" hidden><label><input type="checkbox" id="approve"> I have checked the preview. Download a safety copy of existing data before applying.</label></div>
+<button hidden id="apply"></button></main><footer><p>Other sites</p><a href="/junior-math/records/">Junior mathematics</a>　<a href="/senior-math/records/">Senior mathematics</a></footer></body></html>

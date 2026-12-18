@@ -1,0 +1,69 @@
+name: Publish independent Pages site
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: pages
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  build:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.7.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --audit-level low
+
+      - run: pnpm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Check published revision and both languages
+        shell: bash
+        env:
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for attempt in {1..15}; do
+            if curl -fsSL --max-time 15 "${URL%/}/release.json?v=$GITHUB_SHA" | grep -q "$GITHUB_SHA"; then
+              curl -fsSL --retry 3 -o /dev/null "${URL%/}/"
+              curl -fsSL --retry 3 -o /dev/null "${URL%/}/zh/"
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1

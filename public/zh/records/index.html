@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>學習紀錄與備份 · 四校聯考</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="alternate" hreflang="en" href="/jae-math/records/">
+<style>
+*{box-sizing:border-box}html{color-scheme:light;--ink:#162e35;--accent:#7a1e3a;--rule:#cecfc9}
+body{max-width:54rem;margin:auto;padding:1.5rem clamp(1rem,5vw,3rem);background:#fcfbf7;color:var(--ink);font:1.04rem/1.7 system-ui,sans-serif;overflow-wrap:anywhere}
+nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:1rem}
+a{color:var(--accent);text-underline-offset:.23em}h1,h2,h3{font-family:Georgia,"Noto Serif TC",serif;line-height:1.25}h1{font-size:clamp(2.1rem,6vw,3.6rem);margin:2rem 0 1rem}h2{font-size:1.48rem;margin:1.25rem 0 .5rem}
+section,footer{border-top:1px solid var(--rule);padding:0 0 1.2rem;margin-top:1.2rem}
+button,input::file-selector-button{background:var(--ink);color:white;border:0;padding:.7rem 1.1rem;font:inherit;cursor:pointer;border-radius:.23rem}
+button:disabled{opacity:.55;cursor:default}input{font:inherit;max-width:100%}input[type=checkbox]{width:1.2rem;height:1.2rem}label{display:block;margin:1rem 0}summary{cursor:pointer;font-weight:600}details ul{max-height:15rem;overflow:auto}
+#apply,#clear{background:var(--accent)}#status{font-weight:600}#preview{max-width:100%}:focus-visible{outline:3px solid #bd7811;outline-offset:4px}
+</style>
+<script src="/jae-math/math-shared/storage.js" defer></script>
+<script src="/jae-math/records/catalog.js" defer></script>
+<script src="/jae-math/records/records.js" defer></script>
+<script src="/jae-math/records/scope.js" defer></script>
+</head><body><nav><a href="/jae-math/zh/">← 四校聯考</a><a href="/jae-math/records/">English</a></nav>
+<main data-record-manager><h1>學習紀錄與備份</h1>
+<p>紀錄只留在這部裝置的瀏覽器。這裏的操作只會更改本站。還原或清除前，請先匯出未儲存的內容，再關閉本站其他分頁。</p>
+<p id="size"></p><a href="/jae-math/zh/teaching/senior-math/my-learning/">查看作答紀錄 →</a>
+<section><h2>保存副本</h2><p>備份包括本機紀錄與復原副本，請妥善保管。尚未儲存的分頁草稿不包括在內。</p>
+<button id="backup">下載本站備份</button></section>
+<section><h2>接回舊紀錄</h2>
+<p>可預覽同一瀏覽器的舊站紀錄，或選擇 JSON 檔案。原始紀錄會保留，各分站可各自匯入一次。舊建模工坊資料、未識別紀錄與未儲存版本仍保留在原備份。</p>
+<button id="earlier">預覽本機舊紀錄</button>
+<p id="migrated" hidden>已完成本機舊紀錄分流。</p>
+<label for="file">本站備份或舊版 JSON 檔案（上限 16 MiB）</label><input id="file" type="file" accept="application/json,.json"></section>
+<details><summary>清除本機資料</summary><p>舊站及其他分站的紀錄會保留。</p><button id="clear">預覽清除範圍</button></details>
+<p id="status" role="status"></p><div id="preview"></div>
+<div id="consent" hidden><label><input type="checkbox" id="approve"> 我已核對預覽。套用前請先下載現有資料的安全副本。</label></div>
+<button hidden id="apply"></button></main><footer><p>其他分站</p><a href="/junior-math/zh/records/">初中數學</a>　<a href="/senior-math/zh/records/">高中數學</a></footer></body></html>
