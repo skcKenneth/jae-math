@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 218" fill="none">
+<defs><pattern id="square" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#94c7b9" stroke-opacity=".17"/></pattern></defs>
+<path fill="url(#square)" d="M96 0h434v218H96z"/>
+<path stroke="#bbdaca" stroke-width=".9" d="M32 160H530M224 0v218" opacity=".55"/>
+<path d="M42 229C190 224 155 32 305 32S426 187 549 187" stroke="#57aa93" stroke-width="2"/>
+<path d="M123-66Q274 402 510 14" stroke="#f6d699" stroke-width="2"/>
+<path d="M305 32v128M154 0v218M442 0v218" stroke="#bbdaca" stroke-width="1" stroke-dasharray="4 6" opacity=".37"/>
+<circle cx="305" cy="32" r="5" fill="#f6d699"/><circle cx="224" cy="160" r="4" fill="#142f3a" stroke="#d6ede5" stroke-width="2"/>
+</svg>

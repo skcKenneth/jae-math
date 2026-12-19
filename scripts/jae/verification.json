@@ -1,0 +1,44 @@
+{
+  "website": {
+    "bytesWithoutReleaseFile": 62943022,
+    "html": 683,
+    "links": 37117,
+    "redirects": 0,
+    "site": "jae-math",
+    "version": "local"
+  },
+  "portableSHA256": "3092f4a5408144511039733a7c9078cfa5a3578895b0abdd2b3daa543a7187b2",
+  "catalogSHA256": "7007f888efb0965573468cbb9417b0900f69e2f5eb6c0ee4ca7be1627351974b",
+  "web": {
+    "checks": [
+      "Advice, personal override, reloaded level filter",
+      "Trend drill-down, teacher variant, paper order, individual export, import as copies",
+      "Student and teacher print separation, Chinese/English text and safe literal text",
+      "Saved sitting, marking, cross-year endpoint retry, separated records, backup and rejected malformed import",
+      "JM02 five choose three, context figure, manual marks",
+      "English filters and exact 16 additional marks",
+      "Mobile layouts and create private item",
+      "Legacy topic, remediation, year and personalized difficulty filters",
+      "Timed paper automatically submitted after deadline",
+      "Every catalog detail renders with math and all 26 originals open as variants"
+    ],
+    "browser": "159.0.4402.55",
+    "errors": []
+  },
+  "offline": {
+    "checks": [
+      "Advice, personal override, reloaded level filter",
+      "Trend drill-down, teacher variant, paper order, individual export, import as copies",
+      "Student and teacher print separation, Chinese/English text and safe literal text",
+      "Saved sitting, marking, cross-year endpoint retry, separated records, backup and rejected malformed import",
+      "JM02 five choose three, context figure, manual marks",
+      "English filters and exact 16 additional marks",
+      "Mobile layouts and create private item",
+      "Direct file offline session and fresh-profile restore with no attempts",
+      "Timed paper automatically submitted after deadline",
+      "Every catalog detail renders with math and all 26 originals open as variants"
+    ],
+    "browser": "159.0.4402.55",
+    "errors": []
+  }
+}
