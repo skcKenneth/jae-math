@@ -1,14 +1,14 @@
 {
   "website": {
-    "bytesWithoutReleaseFile": 62943022,
+    "bytesWithoutReleaseFile": 62875925,
     "html": 683,
     "links": 37117,
     "redirects": 0,
     "site": "jae-math",
     "version": "local"
   },
-  "portableSHA256": "3092f4a5408144511039733a7c9078cfa5a3578895b0abdd2b3daa543a7187b2",
-  "catalogSHA256": "7007f888efb0965573468cbb9417b0900f69e2f5eb6c0ee4ca7be1627351974b",
+  "portableSHA256": "58716383b802bc3ad6e57f435bfbaca3444d236696e17e1122e735fdbc0f58f6",
+  "catalogSHA256": "6523e52646433d896ab81616d4ae78eb9a5809f7c598a4409b7d09e56f402070",
   "web": {
     "checks": [
       "Advice, personal override, reloaded level filter",
