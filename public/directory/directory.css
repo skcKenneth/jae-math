@@ -145,11 +145,17 @@
   .kc-finder .kc-action { font-size:.86rem;padding:.55rem .8rem }
 }
 @media(max-width:24rem) {
-  .kc-head .kc-brand img { display:none }
+  .kc-head .kc-brand { gap:.25rem }
+  .kc-head .kc-brand img { width:24px;height:24px }
   .kc-head .kc-brand strong { font-size:.82rem }
   .kc-head .kc-brand small { font-size:.64rem }
   .kc-page[data-kc-site=""] .kc-hero img { width:30%;top:3.3rem }
   .kc-page[data-kc-site=""] h1 { font-size:8.7vw }
+}
+@media(max-width:22rem) {
+  .kc-head .kc-bar { width:calc(100% - 1.25rem) }
+  .kc-head .kc-home { margin-inline:.3rem 0 }
+  .kc-head .kc-toggle { margin-right:-.5rem }
 }
 @media(prefers-reduced-motion:reduce) { .kc-entry svg,.kc-other svg { transition:none } }
 @media print {

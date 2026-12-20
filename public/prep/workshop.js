@@ -121,7 +121,7 @@ function solution(q){
 }
 function top(){
  const live=tab==='test'&&log.current
- $('#head').innerHTML=`<div class="top split"><a class="brand" href="${local()}"><img src="/jae-math/images/kenneth-woven-knot.svg" width="37" height="37" alt=""><span>Kenneth Cheng <small>JAE Mathematics</small></span></a>
+ $('#head').innerHTML=`<div class="top split"><a class="brand" href="${local()}"><img src="/jae-math/images/kc-fold.svg" width="37" height="37" alt=""><span>Kenneth Cheng <small>JAE Mathematics</small></span></a>
  <div class="row">${live?'':`<a href="${lesson()}papers/">${T('歷屆試卷','Papers')}</a><a href="${lesson()}classroom/">${T('課堂授課','Classroom')}</a>`}
  <select aria-label="Language · 語言" id="lang">${[['zh','繁中'],['en','English'],['both','中英對照']].map(([k,v])=>`<option value="${k}" ${lang===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
  <div id="warning" role="alert"></div>${!live?`<nav>${['bank','insights','build','test','review','library'].map(k=>`<button type="button" data-do="tab" data-id="${k}" ${k===tab?'aria-current="page"':''}>${label(k)}${k==='build'?` <span id="count">${db.draft.rows.length}</span>`:''}</button>`).join('')}</nav>`:''}`

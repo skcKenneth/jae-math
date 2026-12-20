@@ -27,7 +27,7 @@ def generate():
     html = text(pub / "zh" / "prep" / "index.html")
     html = re.sub(r'<link[^>]*>|<script [^>]*></script>', "", html)
     html = html.replace('href="/jae-math/', 'href="https://skckenneth.github.io/jae-math/')
-    glyph = url(pub / "images" / "kenneth-woven-knot.svg", "image/svg+xml")
+    glyph = url(pub / "images" / "kc-fold.svg", "image/svg+xml")
     css, count = re.subn(
         r'src:url\(/jae-math/([^)]*\.woff2)\)[^}]*',
         lambda m: 'src:url(' + url(pub / m[1], "font/woff2") + ') format("woff2")',
@@ -44,7 +44,7 @@ def generate():
         + '"><style id="packed-style">' + css + "</style>\n</head>",
     ).replace('class="skip"', 'target="_self" class="skip"')
     script = text(prep / "workshop.js").replace(
-        'src="/jae-math/images/kenneth-woven-knot.svg"', 'src="' + glyph + '"'
+        'src="/jae-math/images/kc-fold.svg"', 'src="' + glyph + '"'
     )
     lib = text(vendor / "katex.min.js")
     license_text = text(vendor / "LICENSE.txt")

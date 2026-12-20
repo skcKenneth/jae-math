@@ -4,7 +4,7 @@
  "type": "module",
  "packageManager": "pnpm@11.7.0",
  "scripts": {
-  "build": "astro build && python scripts/validate.py",
+  "build": "astro build && python scripts/site_icons.py && python scripts/validate.py",
   "preview": "astro preview"
  },
  "dependencies": {
