@@ -20,7 +20,9 @@
   function sync() {
     const q = input.value.trim();
     for (const [a, path, name] of links) {
-      a.href = destination(path, q);
+      if(a.dataset.siteSearch==='modeling-class'){
+        a.href = q ? destination(zh?'/zh/search/':'/search/',q)+'&site=modeling-class' : path;
+      }else a.href = destination(path, q);
       if (a !== lang) {
         const label = zh ? '到 '+name+' 搜尋'+(q ? '「'+q+'」' : '') : (q ? 'Search for “'+q+'” on ' : 'Search ')+name;
         a.setAttribute('aria-label', label);

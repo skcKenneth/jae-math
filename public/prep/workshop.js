@@ -16,7 +16,7 @@ function save(k,v){
   try{localStorage.setItem(k,JSON.stringify(v))}
   catch{memory=true;warn()}
 }
-function warn(){let b=$('#warning');if(b)b.textContent=T('目前只在此分頁保留修改。請匯出備份。','Session only. Export a backup before leaving.')}
+function warn(){let b=$('#warning');if(b)b.textContent=T('本機儲存暫時無法使用。作答只留在此分頁，重新載入或離開後無法續考。教材庫備份不包含模考作答。','Storage is unavailable. Answers last only in this tab. Leaving or reloading ends access to the attempt. Library backups exclude exam answers.')}
 const blank=()=>({title:'',group:'',topic:'',minutes:20,rows:[],id:uid()})
 const db=read(key,{mine:[],papers:[],levels:{},draft:blank(),edit:null})
 const log=read(sessionKey,{current:null,past:[]})
@@ -380,6 +380,7 @@ function officialPractice(id){
 }
 function paperHome(){
  return `<div class="title split"><h1>${T('限時練習','Timed practice')}</h1>${btn('tab',T('自編試卷','Compose a paper'),'build')}</div>
+ <p>${T('選卷後可以先查看設定，按「開始計時」才作答。續考需要同一瀏覽器及可用的本機儲存。教材庫備份不包含模考作答。','Choose a paper to review settings before starting the timer. Resuming needs the same browser with storage available. Library backups exclude exam answers.')}</p>
  <p>${T('歷屆練習沿用本站雙語教學題面。核對原文和插圖請查看原卷。練習時長可以調整。','Past-paper practice uses the site’s bilingual teaching versions. See the linked PDF for original wording and figures. Practice time is adjustable.')}</p>
  ${db.draft.rows.length?`<section class="panel split"><div><small>${T('自編試卷','Custom paper')}</small><h3>${esc(title(db.draft))}</h3>${db.draft.rows.length} ${T('題','items')} · ${db.draft.minutes} min</div>${btn('start',T('準備作答','Get ready'),'draft','primary')}</section>`:''}
  <div class="pair papers">${exams.map(ex=>`<div><h2>${ex} · ${ex==='JM01'?T('數學正卷','Standard'):T('數學附加卷','Supplementary')}</h2>

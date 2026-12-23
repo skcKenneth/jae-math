@@ -8,14 +8,18 @@ out=ROOT/'dist'
 site=(ROOT/'site.txt').read_text().strip()
 base='' if site=='hub' else '/'+site
 origin='https://skckenneth.github.io'
-known={'junior-math','senior-math','jae-math','research-blog','educational-blog','math-olympiad','research-portfolio','selah','cut-audit-er'}
+known={'junior-math','senior-math','jae-math','research-blog','educational-blog','math-olympiad','research-portfolio','selah','cut-audit-er','gallery','modeling-class'}
 def need(ok,why):
  if not ok:raise RuntimeError(why)
 def read(p):return (out/p).read_text('utf8')
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def xml(p):return ET.fromstring(read(p))
 def address(p):return '/'+(p[:-10] if p.endswith('/index.html') or p=='index.html' else p)
-if site!='hub': print(index(site,out))
+if site!='hub':
+ from preview_index import public_meta,emit
+ public_meta(site,out)
+ print(index(site,out))
+ for locale in ('zh','en'): print('Public search previews:',locale,emit(site,out,locale))
 files={p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()}
 for p in ('index.html','zh/index.html','search/index.html','zh/search/index.html'):need(p in files,p)
 links=0; redirects=0;sitemap=[];htmlCount=0
